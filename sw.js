@@ -1,4 +1,4 @@
-const CACHE="simulasi-umrah-v2-21";
+const CACHE="simulasi-umrah-v2-22";
 const FONTS=["fonts.css","amiri-arabic-400.woff2","amiri-arabic-700.woff2","amiri-latin-400.woff2","amiri-latin-700.woff2","amiri-latin-ext-400.woff2","amiri-latin-ext-700.woff2",
  "amiri-quran-arabic.woff2","amiri-quran-latin.woff2","manrope-latin.woff2","manrope-latin-ext.woff2","noto-sans-arabic-arabic.woff2","noto-sans-arabic-latin.woff2","noto-sans-arabic-latin-ext.woff2"].map(f=>"fonts/"+f);
 const CORE=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-maskable-512.png","privacy.html","pano-k.jpg","pano-s.jpg","leaflet.js",
@@ -13,7 +13,7 @@ self.addEventListener("message",e=>{if(!e.data||e.data.t!=="offline")return;
 self.addEventListener("fetch",e=>{
   const r=e.request; if(r.method!=="GET")return;
   if(r.headers.has("range")||r.url.endsWith(".mp4"))return; // video streams from network
-  if(r.url.includes("tile.openstreetmap.org")||r.url.includes("google.com/maps")||r.url.includes("mp3quran.net"))return; // map tiles: network only, never cached
+  if(r.url.includes("tile.openstreetmap.org")||r.url.includes("google.com/maps")||r.url.includes("mp3quran.net")||r.url.includes("stats.kilau.app"))return; // map tiles, audio and the stats tracker: network only, never cached
   const page=r.mode==="navigate"||/\/(index\.html|privacy\.html|manifest\.json)?(\?.*)?$/.test(new URL(r.url).pathname);
   if(page){ // network first: always show the newest version when online, cached copy when offline
     e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));}return res;})

@@ -356,6 +356,7 @@ body.tabs-on #suBanner{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  #jbody p:not(.src):not(.cutmsg),#card p:not(.credit):not(.fine),#guide,#jbody li,.zinfo p,.pdesc{text-align:start;-webkit-hyphens:manual;hyphens:manual}
 }
 </style>
+<script defer src="https://stats.kilau.app/kl.js" data-website-id="534aed48-33d9-4432-9773-af7d9dc5750c" data-domains="umrah.kilau.app" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -427,6 +428,7 @@ body.tabs-on #suBanner{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     <div class="ssg"><button class="themeBtn" aria-label="Tema cerah / gelap"></button><button class="hcBtn" aria-pressed="false" title="Mod luar / Outdoor" aria-label="Mod luar, kontras tinggi / Outdoor, high contrast">◐</button></div>
     <div class="ssoff"><h3 class="zh3" id="offT"></h3><p class="pmeta" id="offI"></p><ul id="offL" class="kchkl" aria-live="polite"></ul><button id="offB"></button><p class="src" id="offN"></p></div>
     <p class="credit"></p>
+    <p class="src" id="ssStat"></p>
   </div>
 </div>
 <div id="sos" role="dialog" aria-modal="true" aria-labelledby="sosT">
@@ -2796,10 +2798,10 @@ $("offB").onclick=async()=>{const b=$("offB");b.disabled=true;b.textContent=offT
 addEventListener("offline",()=>flash(offT().off));addEventListener("online",()=>flash(offT().on));
 
 /* ---------- Tetapan (helaian bawah): bahasa, saiz teks, tema, mod luar, kredit ---------- */
-const SST={bm:{t:"Tetapan",lang:"Bahasa",size:"Saiz teks",close:"Tutup"},en:{t:"Settings",lang:"Language",size:"Text size",close:"Close"},
-  id:{t:"Pengaturan",lang:"Bahasa",size:"Ukuran teks",close:"Tutup"},ar:{t:"الإعدادات",lang:"اللغة",size:"حجم النص",close:"إغلاق"}};
+const SST={bm:{t:"Tetapan",lang:"Bahasa",size:"Saiz teks",close:"Tutup",stat:"Statistik penggunaan tanpa nama, tanpa kuki."},en:{t:"Settings",lang:"Language",size:"Text size",close:"Close",stat:"Anonymous usage statistics, no cookies."},
+  id:{t:"Pengaturan",lang:"Bahasa",size:"Ukuran teks",close:"Tutup",stat:"Statistik penggunaan anonim, tanpa cookie."},ar:{t:"الإعدادات",lang:"اللغة",size:"حجم النص",close:"إغلاق",stat:"إحصاءات استخدام مجهولة الهوية، دون ملفات تعريف الارتباط."}};
 function ssOn(){return ovOn("sset");}
-function ssRender(){const L=SST[lang]||SST.en;$("ssT").textContent="⚙️ "+L.t;$("ssLang").textContent=L.lang;$("ssSize").textContent=L.size;
+function ssRender(){const L=SST[lang]||SST.en;$("ssT").textContent="⚙️ "+L.t;$("ssLang").textContent=L.lang;$("ssSize").textContent=L.size;$("ssStat").textContent=L.stat;
   $("ssX").setAttribute("aria-label",L.close);$("setBtn").setAttribute("aria-label",L.t);$("setBtn").title=L.t;}
 function ssOpen(){ssRender();setCredit();offOpen();ovOpen("sset");$("setBtn").setAttribute("aria-expanded","true");
   try{$("ssT").setAttribute("tabindex","-1");$("ssT").focus({preventScroll:true});}catch(e){}}
