@@ -14,7 +14,7 @@ This is for whoever picks up the code next. It covers:
 - **`main`** still holds the original upload.
 - **`poji`** has 12 commits on top of `main` (listed below): UX improvements, bug fixes, docs and an automated test suite. Everything is tested in headless Chrome but not yet on real phones.
 - **GitHub Pages is temporarily serving `poji`** at https://mhh-usm.github.io/simulasi-umrah/ so it can be tested on phones.
-- **Kilau VPS copy is live at `https://umrah.kilau.app`** (28 October 2026, release `6f23e1f`). Server-side acceptance checks pass; phone install and offline testing are still to do. See "Status" in [deploy/vps/DEPLOYMENT.md](deploy/vps/DEPLOYMENT.md).
+- **Kilau VPS copy is live at `https://umrah.kilau.app`** (first deployed 28 October 2026; current release `4ca6f83`, 6 December 2026, rollback `6f23e1f`). Server-side acceptance checks pass; phone install and offline testing are still to do. See "Status" in [deploy/vps/DEPLOYMENT.md](deploy/vps/DEPLOYMENT.md).
 - **Anonymous usage count.** The app (on any HTTPS host, including GitHub Pages) sends pings to `umrah.kilau.app/ping`. See DEPLOYMENT.md, "Usage counting".
 
 **To release:**
@@ -37,6 +37,7 @@ This is for whoever picks up the code next. It covers:
 | `b4032c4` | README and this handoff |
 | *(latest)* | Automated tests in `tests/` |
 | `6f23e1f` | Kilau VPS deployment files (`compose.yaml`, `Dockerfile`, `deploy/vps/`) and anonymous usage count; privacy page updated |
+| `4ca6f83` | Anonymous usage statistics with Kilau Stats (Umami, `stats.kilau.app`), only on umrah.kilau.app; service worker never caches it (cache v2-22); notice in Settings; privacy page updated (6 Dec 2026). Live 6 Dec 2026, rollback `6f23e1f`: `/health`, `/ping` 204, `stats.json`, page view stored in Umami with `?open=` dropped |
 
 ## 2. Architecture
 
