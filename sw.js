@@ -1,4 +1,4 @@
-const CACHE="simulasi-umrah-v2-22";
+const CACHE="simulasi-umrah-v2-23";
 const FONTS=["fonts.css","amiri-arabic-400.woff2","amiri-arabic-700.woff2","amiri-latin-400.woff2","amiri-latin-700.woff2","amiri-latin-ext-400.woff2","amiri-latin-ext-700.woff2",
  "amiri-quran-arabic.woff2","amiri-quran-latin.woff2","manrope-latin.woff2","manrope-latin-ext.woff2","noto-sans-arabic-arabic.woff2","noto-sans-arabic-latin.woff2","noto-sans-arabic-latin-ext.woff2"].map(f=>"fonts/"+f);
 const CORE=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-maskable-512.png","privacy.html","pano-k.jpg","pano-s.jpg","leaflet.js",
