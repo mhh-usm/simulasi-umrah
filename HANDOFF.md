@@ -38,7 +38,7 @@ This is for whoever picks up the code next. It covers:
 | *(latest)* | Automated tests in `tests/` |
 | `6f23e1f` | Kilau VPS deployment files (`compose.yaml`, `Dockerfile`, `deploy/vps/`) and anonymous usage count; privacy page updated |
 | `4ca6f83` | Anonymous usage statistics with Kilau Stats (Umami, `stats.kilau.app`), only on umrah.kilau.app; service worker never caches it (cache v2-22); notice in Settings; privacy page updated (6 Dec 2026). Live 6 Dec 2026, rollback `6f23e1f`: `/health`, `/ping` 204, `stats.json`, page view stored in Umami with `?open=` dropped |
-| `234363f` | Security review: in-container Caddy 2.8.4 → 2.11.9; three.js from cdnjs pinned with an SRI hash and `crossorigin`; service worker cache v2-23 so installed copies refetch it (18 Dec 2026). Live 18 Dec 2026 via `git archive` + `deploy.sh` after `caddy validate` on the new image, rollback `4ca6f83` (image `6f23e1f` removed by `deploy.sh` keep-2): `/health`, `/`, `/ping` 204, `stats.json`, audio, SRI attribute and cache v2-23 checked live |
+| `234363f` | Security review: in-container Caddy 2.8.4 → 2.11.9; three.js from cdnjs pinned with an SRI hash and `crossorigin`; service worker cache v2-23 so installed copies refetch it (18 Dec 2026). Live 18 Dec 2026 via `git archive` + `deploy.sh` after `caddy validate` on the new image, rollback `4ca6f83` (image `6f23e1f` removed by `deploy.sh` keep-2): `/health`, `/`, `/ping` 204, `stats.json`, audio, SRI attribute and cache v2-23 checked live; owner confirmed the 3D view opens on an installed copy |
 
 ## 2. Architecture
 
